@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36673778/README.md)
 # ROXANE Commission Studio
 
 A local-first commission management app for artists and illustrators on Windows.
