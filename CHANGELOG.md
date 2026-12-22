@@ -4,6 +4,25 @@ ROXANE Commission Studio · Windows Desktop Edition
 
 This log covers the Windows share edition, including development builds that may not have a public GitHub release. See [all releases](https://github.com/BuriDumpling/roxane-commission-studio/releases) for available installers and the [installation guide](README.md) for update instructions.
 
+## v1.3.1
+
+This full Windows installer includes the v1.3.0 development build. Users on v1.2.2.2 can upgrade directly by running the v1.3.1 installer once under the same Windows account.
+
+### Installation
+
+- Bundled the Microsoft setup tools for .NET Framework 4.8 and WebView2 Runtime. Missing components require an internet connection and may prompt for permission or a restart.
+- Kept Node.js 24 in the installer. Existing users should back up their workspace and quit SHARE before running the installer.
+
+### Updates
+
+- Added an in-app release summary, download size and progress indicator. Choose **立即更新** to install a compatible future release or **稍後提醒** to defer.
+- Added checks for the GitHub repository, release author, asset uploader, version, file size and SHA-256 checksums. The installer remains unsigned.
+- The installer backs up the existing workspace before switching versions. If the new application fails its startup check, it attempts to restore the previous application version.
+
+### Dashboard
+
+- Aligned all four status icons with the right edge of their captions in **更多總覽**.
+
 ## v1.2.2.2
 
 ### Fixed

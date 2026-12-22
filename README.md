@@ -8,7 +8,7 @@ A local-first commission management app for artists and illustrators on Windows.
 
 [下載最新分享版](https://github.com/BuriDumpling/roxane-commission-studio/releases/latest) · [所有版本](https://github.com/BuriDumpling/roxane-commission-studio/releases) · [更新紀錄](CHANGELOG.md)
 
-> 展開發行頁的 **Assets**，下載檔名以 `ROXANE-Studio-Setup-` 開頭的 **.exe**。例如 v1.2.2.2 的安裝檔是 `ROXANE-Studio-Setup-v1.2.2.2.exe`。GitHub 自動產生的 Source code 壓縮檔不含安裝程式。首次發布前，最新版本連結可能尚未開放。
+> 展開發行頁的 **Assets**，下載檔名以 `ROXANE-Studio-Setup-` 開頭的 **.exe**。例如 v1.3.1 的安裝檔是 `ROXANE-Studio-Setup-v1.3.1.exe`。GitHub 自動產生的 Source code 壓縮檔不含安裝程式。
 
 ## 從接單到交稿
 
@@ -20,7 +20,9 @@ A local-first commission management app for artists and illustrators on Windows.
 
 ## 第一次使用
 
-適用於 Windows 10 或 11（x64）。需要 .NET Framework 4.8、Windows PowerShell 和 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。安裝程式已內含 Node.js 24。
+適用於 Windows 10 或 11（x64），需 Windows PowerShell。**v1.3.1 是完整安裝版，包含 v1.3.0 的所有更新。** 新電腦可直接安裝，已使用 v1.2.2.2 的朋友請看下方的[手動升級](#手動升級)。
+
+安裝檔已內含 Node.js 24。若系統缺少 .NET Framework 4.8 或 Microsoft Edge WebView2 Runtime，安裝程式會使用 Microsoft 官方工具連網補裝。請依畫面提示完成授權。若 Windows 要求重新開機，重開後再執行同一份安裝檔即可。
 
 1. 下載安裝檔與同一版的 `SHA256SUMS.txt`。目前安裝檔未加數位簽章，請核對來源及下方的校驗碼。若不一致，請停止安裝。
 2. 執行安裝檔，選擇「開始安裝」。從開始功能表或桌面捷徑開啟分享版。
@@ -33,7 +35,7 @@ A local-first commission management app for artists and illustrators on Windows.
 在下載資料夾開啟 PowerShell，執行下列指令。若下載其他版本，請替換檔名。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -Path ".\ROXANE-Studio-Setup-v1.2.2.2.exe"
+Get-FileHash -Algorithm SHA256 -Path ".\ROXANE-Studio-Setup-v1.3.1.exe"
 ```
 
 將輸出的 Hash 與 `SHA256SUMS.txt` 中同一檔名旁的 64 位英數字逐一比對。英文字母大小寫不影響結果。
@@ -56,14 +58,28 @@ Google 綁定只用於驗證身分。換電腦或遺失資料時，仍需使用�
 
 ## 備份、更新與還原
 
-在「系統設定」→「桌面設定」可調整每日檢查更新、每日及結束時自動備份，以及關閉視窗後是否留在系統匣。收到更新通知後，請自行下載及安裝。
+在「系統設定」→「桌面設定」可調整每日檢查更新、每日及結束時自動備份，以及關閉視窗後是否留在系統匣。自動檢查會在載入工作室時依上次檢查時間執行。需要立即確認時，可按「系統設定」→「檢查更新」。
 
-### 更新既有工作室
+### 手動升級
+
+**從 v1.2.2.2 升級至 v1.3.1** 時，請手動下載並安裝一次，直接跳過 v1.3.0。請先依「第一次使用」的說明核對新版安裝檔。
 
 1. 儲存變更，右鍵點擊 Windows 系統匣的分享版圖示，選「立即備份」。從「開啟備份資料夾」確認新備份已建立。
 2. 選「結束工作室」。若已啟用背景執行，只關閉視窗仍會留在系統匣。
 3. 使用原本的 Windows 帳戶執行新版安裝檔，確認版本後按「更新」。不必先解除安裝。
 4. 重新開啟分享版，核對最近的委託、客戶和設定。若原有工作室未被偵測或出現 STOP，請先保留錯誤訊息及備份，避免手動覆蓋資料庫。
+
+### 一鍵更新
+
+已安裝 v1.3.1 後，遇到相容的新版本時，可以在桌面版查看更新內容和下載大小。
+
+1. 先儲存手上的工作。想繼續工作可選「稍後提醒」。
+2. 按「立即更新」後，程式會下載安裝檔，核對 GitHub 儲存庫、發布者、附件上傳者、版本、大小與 SHA-256。驗證未通過時會停止安裝。
+3. 安裝程式會在切換版本前備份既有工作室，完成後嘗試重新開啟。新版未通過啟動檢查時，會嘗試切回原版。請另外保留重要備份。
+
+若只看到「查看更新」，請開啟 GitHub 發行頁並依上方步驟手動升級。校驗碼不符時請停止，不要執行該檔案。
+
+### 回退程式與還原資料
 
 | 想做的事 | 操作方式 |
 | --- | --- |
@@ -85,10 +101,10 @@ Google 綁定只用於驗證身分。換電腦或遺失資料時，仍需使用�
 | 桌面工作室 | 使用本機位址 `http://127.0.0.2:49326/`。分享安裝程式不會分享你的工作室資料。 |
 | Google 身分驗證 | 透過 Google 與 ROXANE 的 Cloudflare Worker 處理授權。本機儲存帳號識別碼與已驗證信箱，不讀取 Gmail 郵件，也不透過此功能上傳委託內容。 |
 | 自動匯率 | 向 [ExchangeRate-API](https://www.exchangerate-api.com/) 查詢，可在報價設定關閉。 |
-| 更新檢查 | 向 GitHub Releases 查詢版本資訊。 |
+| 更新檢查 | 向 GitHub 查詢發行資訊。選擇「立即更新」後會下載校驗碼與安裝檔。 |
 
 回報問題時，請遮住客戶資料及登入畫面的網址。請勿附上資料庫、備份、密碼、驗證碼或憑證。
 
 ## 第三方授權
 
-安裝目錄的 `Versions\1.2.2.2\public` 內附 Space Grotesk 的 `FONT-LICENSE.txt` 及 Lucide 的 `ICON-LICENSE.txt`。其他版本請開啟對應版本的資料夾。
+安裝目錄的 `Versions\1.3.1\public` 內附 Space Grotesk 的 `FONT-LICENSE.txt` 及 Lucide 的 `ICON-LICENSE.txt`。其他版本請開啟對應版本的資料夾。
